@@ -1,4 +1,6 @@
 # Damdit: a website audit CLI and MCP server for coding agents
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-damdit-soft-damdit-public-99e2f667/badge.svg)](https://www.tensorblock.co/mcp/servers/github-damdit-soft-damdit-public-99e2f667)
+
 
 Damdit audits a website in a real browser on your machine: accessibility, broken links, SEO and indexing, metadata, security headers, forms and more. It records each issue with the page and the element and says what it could not check. Your coding agent runs it over MCP or as a command and fixes what it found. With a licence, Damdit compares each audit with the one before, and the next audit shows what is Resolved.
 
