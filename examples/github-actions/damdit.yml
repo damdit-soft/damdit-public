@@ -1,22 +1,28 @@
 # .github/workflows/damdit.yml: audits the websites in damdit.yml and fails only on what is new.
-# The cache keeps each website's last run, which is the baseline of the next one.
+# The cache keeps each website's last run, which is the baseline of the next one. It is saved after a
+# run that found something new too, so a new issue fails one run.
 name: Damdit
 on:
-  schedule: [{ cron: "0 6 * * 1" }] # every Monday at 06:00 UTC
+  schedule: [{ cron: "0 6 * * 1,4" }] # Mondays and Thursdays at 06:00 UTC
   workflow_dispatch:
 jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: damdit-state
-          key: damdit-${{ github.run_id }}
+          key: damdit-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: damdit-
       - run: docker run --rm -e DAMDIT_CI_KEY -v "$PWD:/work" damdit/damdit:27 ci run
         env:
           DAMDIT_CI_KEY: ${{ secrets.DAMDIT_CI_KEY }}
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() }} # also after a run that found something new
+        with:
+          path: damdit-state
+          key: damdit-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
