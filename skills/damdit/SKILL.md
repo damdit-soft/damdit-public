@@ -73,7 +73,7 @@ Damdit CLI only:
 | 3 | Damdit Runner not available | `runner_unavailable`, `not_accepting_jobs`, `runner_updating`, `storage_migration_pending` |
 | 4 | Not found | `not_found`, `project_not_found`, `not_comparable` |
 | 5 | An audit of this project is already running | `audit_already_running` |
-| 6 | Not allowed | `licence_required`, `licence_feature`, `api_disabled`, `ai_audit_start_disabled`, `ai_issue_changes_disabled`, `review_required`, `not_permitted` |
+| 6 | Not allowed | `licence_required`, `licence_feature`, `licence_not_used`, `api_disabled`, `ai_audit_start_disabled`, `ai_issue_changes_disabled`, `review_required`, `not_permitted` |
 | 7 | Nothing answers at the address of `damdit check` | `nothing_responds` |
 | 8 | The website blocked Damdit | `blocked`, `robots_disallowed` |
 
@@ -84,6 +84,7 @@ What to do:
 - **6:** these are the user's settings and Damdit's rules. Explain them; never try to get around them.
   - `licence_required` (or another `licence_…` code): starting audits needs an active Damdit licence. Reading saved audits still works. With Damdit CLI the message names `DAMDIT_CI_KEY`: a key is set but was refused, or it is Damdit for Mac without a licence. The user creates a key at damdit.com/account and sets it in the environment. Never ask the user to paste the key into the conversation.
   - `licence_feature`: Damdit CLI's free version doesn't include this (`details.feature`, for example comparing audits or older audits). It is a property of the version, not a failure: tell the user, and that a key from damdit.com/account in `DAMDIT_CI_KEY` (a licence or the 7-day trial) unlocks it. Without comparison, never call a fix verified.
+  - `licence_not_used` (Damdit CLI): the command has a key, but another Damdit CLI process without one holds the data folder, often an AI tool's MCP server. Nothing was audited. Tell the user what the message says: set `DAMDIT_CI_KEY` for that process or close it. Never stop it yourself.
   - `api_disabled`: AI tools are turned off in Damdit's settings. Only the user can turn them on.
   - `ai_audit_start_disabled`: AI tools may read audits but not start them. Offer to read the latest audit instead.
   - `ai_issue_changes_disabled`: AI tools may read issues but not change their status. Tell the user they can change it in the app, or turn on Settings → AI Tools → AI tools can change issues.
